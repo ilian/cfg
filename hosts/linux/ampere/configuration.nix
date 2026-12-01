@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./soju.nix
     ../../../profiles/linux/remote-unlock.nix
     ../../../profiles/linux/docker.nix
     ../../../profiles/linux/k3s-flannel-vpn.nix
