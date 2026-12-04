@@ -11,4 +11,5 @@
     libimobiledevice # idevicesyslog
     ifuse # copying files never has been this easy!
   ];
+  programs.fuse.enable = true;
 }

@@ -44,7 +44,7 @@
       pciutils # lspci
       arp-scan
       mtr # tracepath TUI with packet loss measurement
-    ] ++ lib.optionals stdenv.isDarwin (
+    ] ++ lib.optionals stdenv.hostPlatform.isDarwin (
       # The Nix rebuilds of these tools lack the private entitlements Apple
       # signs the system copies with, so they break (e.g. `ps: time: requires
       # entitlement`). Shadow them with symlinks to the entitled binaries.

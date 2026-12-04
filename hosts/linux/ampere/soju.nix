@@ -10,9 +10,9 @@ in
   services.soju = {
     enable = true;
     listen = [ "irc+insecure://:${toString port}" ];
-    # The module's logging writes ZNC-style log files, which drop message tags
-    # and can't be searched. soju's own default stores messages in its database.
-    enableMessageLogging = false;
+    # The module defaults to ZNC-style log files, which drop message tags and
+    # can't be searched.
+    messageStoreDriver = "db";
   };
 
   networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ port ];

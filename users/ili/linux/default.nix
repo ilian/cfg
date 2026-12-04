@@ -36,6 +36,9 @@ with lib;
     ) [ ../common/graphical ./graphical ];
   };
 
+  # The setuid fusermount3 lets sshfs mount as the user
+  programs.fuse.enable = true;
+
   # Don't require a password to login if disk encryption is enabled
   services.displayManager.autoLogin = mkIf (config.boot.initrd.luks.devices != {}) {
     enable = true;

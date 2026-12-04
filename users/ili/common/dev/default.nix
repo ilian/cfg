@@ -45,7 +45,18 @@
     radare2
     xxd
     mitmproxy
-    mitmproxy2swagger
+    # Python's mitmproxy is broken with aioquic >= 1.3, pin it like the
+    # top-level mitmproxy does
+    (mitmproxy2swagger.override {
+      python3 =
+        let
+          python = python3.override {
+            self = python;
+            packageOverrides = final: prev: { aioquic = final.aioquic_1_2; };
+          };
+        in
+        python;
+    })
 
     # Hardware
     nxpmicro-mfgtools # uuu
