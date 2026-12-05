@@ -4,7 +4,7 @@
   imports = [
     ./hardware-configuration.nix
     ./soju.nix
-    ../../../profiles/linux/remote-unlock.nix
+    ../../../profiles/linux/remote-unlock-tailscale.nix
     ../../../profiles/linux/docker.nix
     ../../../profiles/linux/k3s-flannel-vpn.nix
     ../../../profiles/linux/dnscrypt-proxy.nix
@@ -15,6 +15,9 @@
     efiSupport = true;
     efiInstallAsRemovable = true;
     device = "nodev";
+    # The aarch64 kernel is an uncompressed ~70MiB Image and Tailscale makes
+    # the initrd large, keep the 512MiB ESP from filling up
+    configurationLimit = 3;
   };
 
   nix.settings.trusted-users = [ "root" "@wheel" ];
