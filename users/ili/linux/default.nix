@@ -43,6 +43,10 @@ with lib;
     programs.rex.sshGuard = false;
   };
 
+  # Rex for iOS needs hmac-sha2-256, which NixOS' MACs leave out. Added at the
+  # default's priority, so it extends the default list instead of replacing it.
+  services.openssh.settings.Macs = mkOptionDefault [ "hmac-sha2-256" ];
+
   # Keeps ssh from a Rex terminal sending TERM=xterm-rex to hosts without the
   # entry, as Rex's NixOS module does
   programs.ssh.extraConfig = mkAfter ''
