@@ -24,6 +24,8 @@ with lib;
     openssh.authorizedKeys.keyFiles =
       mapAttrsToList (name: _: ./ssh-keys + "/${name}")
                      (builtins.readDir ./ssh-keys);
+    # Keeps the Rex server and its sessions running while logged out
+    linger = true;
   };
 
   home-manager.users.ili = {
@@ -34,7 +36,18 @@ with lib;
       config.services.xserver.enable ||
       config.services.displayManager.sddm.wayland.enable
     ) [ ../common/graphical ./graphical ];
+
+    # Personal Rex server, which Rex clients reach over SSH
+    services.rex.enable = true;
+    # home-manager doesn't manage ~/.ssh/config, so the guard goes system-wide
+    programs.rex.sshGuard = false;
   };
+
+  # Keeps ssh from a Rex terminal sending TERM=xterm-rex to hosts without the
+  # entry, as Rex's NixOS module does
+  programs.ssh.extraConfig = mkAfter ''
+    Include ${config.home-manager.users.ili.programs.rex.package}/share/rex/ssh_config.d/50-rex.conf
+  '';
 
   # The setuid fusermount3 lets sshfs mount as the user
   programs.fuse.enable = true;

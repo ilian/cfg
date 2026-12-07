@@ -24,6 +24,11 @@
       url = "github:serokell/deploy-rs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs@{ self, nixpkgs, nixpkgs-unstable, flake-utils, home-manager, darwin, deploy-rs, ... }:
@@ -52,6 +57,7 @@
       ./profiles/linux/base.nix
       (import inputs.musnix)
       home-manager.nixosModules.home-manager
+      { home-manager.sharedModules = [ inputs.rex.homeManagerModules.default ]; }
     ];
     darwinModules = [
       ./profiles/darwin/base.nix
