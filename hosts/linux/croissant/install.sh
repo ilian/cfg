@@ -89,7 +89,7 @@ echo "Creating the file systems" >&2
 mkfs.ext4 -q /dev/mapper/cryptroot
 mkfs.fat -F 32 /dev/disk/by-partlabel/nixos-boot > /dev/null
 zpool create -o ashift=12 -O compression=lz4 -O atime=off -O xattr=sa -O acltype=posixacl \
-  -O dnodesize=auto tank mirror /dev/mapper/hdd0 /dev/mapper/hdd1
+  -O dnodesize=auto tank /dev/mapper/hdd0 /dev/mapper/hdd1
 # croissant's hostid differs from the installer's, it only imports exported pools without force
 zpool export tank
 

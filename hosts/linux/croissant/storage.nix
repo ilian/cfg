@@ -1,7 +1,8 @@
 # The drives as install.sh lays them out. The system is on an md RAID0 of both
 # NVMe drives, with the ESP in front of it on the first one. The HDDs each hold
-# a LUKS volume, which the ZFS pool tank mirrors. All LUKS volumes share one
-# passphrase, which systemd caches, so the initrd asks for it once.
+# a LUKS volume, which the ZFS pool tank stripes across without redundancy.
+# All LUKS volumes share one passphrase, which systemd caches, so the initrd
+# asks for it once.
 { ... }:
 
 {
