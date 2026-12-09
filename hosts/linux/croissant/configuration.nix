@@ -7,6 +7,7 @@ in
   imports = [
     ./hardware-configuration.nix
     ./storage.nix
+    ../../../profiles/linux/drive-alerts.nix
     ../../../profiles/linux/remote-unlock-tailscale.nix
     ../../../profiles/linux/k3s-flannel-vpn.nix
     ../../../users/ili/linux
