@@ -25,7 +25,14 @@
       ../common/graphical
     ] ++ lib.optionals config.ili.dev.enable [ ./dev ];
 
-    programs.bash.shellAliases.tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
+    programs.bash.shellAliases = {
+      tailscale = "/Applications/Tailscale.app/Contents/MacOS/Tailscale";
+      stock-shell = ''
+        /usr/bin/env -i HOME="$HOME" USER="$USER" TERM="$TERM" \
+          LANG=en_US.UTF-8 SHELL=/bin/bash PATH=/usr/bin:/bin:/usr/sbin:/sbin \
+          /bin/bash --noprofile --norc -i
+      '';
+    };
 
     # Reduce the spacing between menu bar icons. System items (Wi-Fi, battery,
     # Control Center, ...) are drawn by ControlCenter, which only honors the
