@@ -3,7 +3,6 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./soju.nix
     ../../../profiles/linux/remote-unlock-tailscale.nix
     ../../../profiles/linux/docker.nix
     ../../../profiles/linux/k3s-flannel-vpn.nix
